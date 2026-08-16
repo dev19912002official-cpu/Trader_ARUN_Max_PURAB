@@ -413,8 +413,8 @@ body{
   const CONFIG = {
     TELEGRAM_LINK: "https://t.me/+0CLaYYUlmQ1iMmRl",   // <-- EDIT: apna invite link
     ENABLE_COUNTDOWN: true,                      // false karo agar auto-redirect nahi chahiye
-    COUNTDOWN_SECONDS: 15,
-    MIN_DWELL_MS: 1200,        // kam se kam itni der page pe rukna chahiye genuine maanne ke liye
+    COUNTDOWN_SECONDS: 20,
+    MIN_DWELL_MS: 1300,        // kam se kam itni der page pe rukna chahiye genuine maanne ke liye
     REQUIRE_INTERACTION: true, // scroll/mouse/touch signal zaroori hai ya nahi
     BOT_CHECK_ENABLED: true,
   };
@@ -568,7 +568,7 @@ body{
 
         window.location.href = CONFIG.TELEGRAM_LINK;
       }
-    }, 200);
+    }, 800);
   }
 })();
 </script>
