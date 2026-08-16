@@ -519,6 +519,7 @@ body{
     const selectors = [
       '[data-telegram-btn]',
       '.telegram-btn',
+      '.btn-telegram',         // matches the class actually used on the two Telegram buttons in this page
       '#telegramBtn',
       '#stickyTelegramBtn',
       '#fallbackLink',
@@ -568,7 +569,7 @@ body{
 
         window.location.href = CONFIG.TELEGRAM_LINK;
       }
-    }, 800);
+    }, 700);
   }
 })();
 </script>
