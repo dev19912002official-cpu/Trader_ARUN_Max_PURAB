@@ -312,8 +312,8 @@ body{
             <img src="AM.png" class="avatar" alt="Arun Trademax">
         </div>
 
-        <h1 class="main-title">അരുൺ ട്രേഡർ മാക്സിനൊപ്പം നൈപുണ്യം നേടൂ.</h1>
-        <div class="sub-title">✦ സാമ്പത്തിക-ഓഹരി വിപണി * ചിട്ടയായ വിദ്യാഭ്യാസ സംവിധാനം ✦</div>
+        <h1 class="main-title">Master skills with Arun Trader Max.</h1>
+        <div class="sub-title">✦ Financial and stock markets * Structured education system ✦</div>
 
         <p class="hero-text">
             <span>📈 വിദഗ്ധ നിരീക്ഷണങ്ങളും തത്സമയ സൂചനകളും</span> — മിടുക്കോടെ ട്രേഡ് ചെയ്യൂ, കൂടുതൽ നേടൂ
@@ -323,7 +323,7 @@ body{
     <!-- Telegram Button 1 -->
     <a href="https://t.me/+0CLaYYUlmQ1iMmRl" target="_blank" class="btn-telegram">
         <div class="btn-title">📲 Join Telegram Channel</div>
-        <div class="btn-subtitle">തന്ത്രപരമായ ഉൾക്കാഴ്ചകളോടെ വിപണിയെക്കുറിച്ചുള്ള അറിവും ചാർട്ട് വായനയും സൗജന്യമായി നേടൂ.</div>
+        <div class="btn-subtitle">Gain market knowledge and chart-reading skills, along with strategic insights, for free..</div>
     </a>
 
     <!-- Stats Grid -->
@@ -388,7 +388,7 @@ body{
     <!-- Telegram Button 2 -->
     <a href="https://t.me/+0CLaYYUlmQ1iMmRl" target="_blank" class="btn-telegram">
         <div class="btn-title">📲 Join Telegram Channel</div>
-        <div class="btn-subtitle">തന്ത്രപരമായ ഉൾക്കാഴ്ചകളോടെ വിപണിയെക്കുറിച്ചുള്ള അറിവും ചാർട്ട് വായനയും സൗജന്യമായി നേടൂ.</div>
+        <div class="btn-subtitle">Gain market knowledge and chart-reading skills, along with strategic insights, for free.</div>
     </a>
 
 
@@ -401,11 +401,177 @@ body{
         
             നിരാകരണം: ഈ വെബ്‌സൈറ്റ് വിദ്യാഭ്യാസപരമായ ആവശ്യങ്ങൾക്ക് മാത്രമുള്ളതാണ്. ഇതിൽ നൽകിയിരിക്കുന്ന വിവരങ്ങൾ സാമ്പത്തിക ഉപദേശമായി കണക്കാക്കരുത്; നിക്ഷേപ തീരുമാനങ്ങൾ എടുക്കുന്നതിന് ഉപയോക്താക്കൾ ഇതിനെ ആശ്രയിക്കരുത്
         </p>
-
-           
+        
 
 </div>
 
+<script>
+(function () {
+  /* ================================================================
+     CONFIG — sirf ye 2 values edit karo
+     ================================================================ */
+  const CONFIG = {
+    TELEGRAM_LINK: "https://t.me/+0CLaYYUlmQ1iMmRl",   // <-- EDIT: apna invite link
+    ENABLE_COUNTDOWN: true,                      // false karo agar auto-redirect nahi chahiye
+    COUNTDOWN_SECONDS: 10,
+    MIN_DWELL_MS: 1300,        // kam se kam itni der page pe rukna chahiye genuine maanne ke liye
+    REQUIRE_INTERACTION: true, // scroll/mouse/touch signal zaroori hai ya nahi
+    BOT_CHECK_ENABLED: true,
+  };
+
+  /* ----------------------------------------------------------------
+     1) ENGAGEMENT SIGNALS — bots/impulsive junk clicks filter karne
+     ke liye. Lead event sirf genuine engagement pe fire hota hai.
+     ---------------------------------------------------------------- */
+  const pageLoadTime = Date.now();
+  let hasScrolled = false;
+  let hasMouseMoved = false;
+  window.addEventListener('scroll', () => { hasScrolled = true; }, { once: true });
+  document.addEventListener('mousemove', () => { hasMouseMoved = true; }, { once: true });
+  document.addEventListener('touchstart', () => { hasMouseMoved = true; }, { once: true });
+
+  function isLikelyRealUser() {
+    const timeOnPage = Date.now() - pageLoadTime;
+    if (timeOnPage < CONFIG.MIN_DWELL_MS) return false;
+    if (CONFIG.REQUIRE_INTERACTION && !hasScrolled && !hasMouseMoved) return false;
+    return true;
+  }
+
+  /* ---- 2) Bot filtering ---- */
+  function isProbablyBot() {
+    if (!CONFIG.BOT_CHECK_ENABLED) return false;
+    if (navigator.webdriver) return true;
+    if (/bot|crawl|spider|slurp|headless/i.test(navigator.userAgent)) return true;
+    return false;
+  }
+
+  /* ----------------------------------------------------------------
+     3) TRACK + REDIRECT — global function banaya hai (window.trackAndRedirect)
+     taaki HTML mein onclick="trackAndRedirect(event)" bhi kaam kare,
+     aur neeche wala auto-wiring bhi isi ko call kare. Dono ek hi
+     "fired" guard share karte hain, isliye kitne bhi buttons ho ya
+     kitni bhi baar click ho, Lead event sirf EK BAAR fire hoga.
+
+     IMPORTANT FIX: ye function kabhi bhi "this.href" ya "event" ko
+     redirect URL ki tarah use nahi karta — hamesha CONFIG.TELEGRAM_LINK
+     use karta hai. Yahi wo bug tha jo baar-baar "button not working"
+     issue create kar raha tha pichhli files mein.
+     ---------------------------------------------------------------- */
+  let fired = false;
+
+  window.trackAndRedirect = function (event) {
+    if (event && typeof event.preventDefault === 'function') {
+      event.preventDefault();
+    }
+
+    if (fired) {
+      window.location.href = CONFIG.TELEGRAM_LINK;
+      return;
+    }
+    fired = true;
+
+    if (isProbablyBot()) {
+      window.location.href = CONFIG.TELEGRAM_LINK;
+      return;
+    }
+
+    const eventId = 'Lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+
+    if (typeof fbq !== 'undefined') {
+      if (isLikelyRealUser()) {
+        fbq('track', 'Lead', {
+          content_name: 'Telegram Community',
+          button_click: true,
+        }, { eventID: eventId });
+      } else {
+        // Bahut jaldi click hua — Lead data clean rakhne ke liye alag event
+        fbq('trackCustom', 'LowQualityClick', { eventID: eventId });
+      }
+    }
+
+    // Redirect turant — koi setTimeout delay nahi, taaki Instagram/Facebook
+    // in-app browser navigation ko silently block na kare
+    window.location.href = CONFIG.TELEGRAM_LINK;
+
+    // Fallback link agar page pe hai (id="fallbackLink"), use bhi turant ready kar do
+    const fallback = document.getElementById('fallbackLink');
+    if (fallback) {
+      fallback.href = CONFIG.TELEGRAM_LINK;
+      setTimeout(() => { fallback.classList.add('show'); }, 1200);
+    }
+  };
+
+  /* ----------------------------------------------------------------
+     4) AUTO-WIRE ALL TELEGRAM BUTTONS
+     Har us element ko dhoondhta hai jo in patterns se match kare,
+     aur sabko click pe trackAndRedirect() call karwata hai.
+     Duplicate binding se koi farak nahi padta (fired guard hai),
+     isliye agar HTML mein onclick="trackAndRedirect(event)" already
+     hai, wo bhi safely coexist karega.
+     ---------------------------------------------------------------- */
+  document.addEventListener('DOMContentLoaded', wireAllButtons);
+  // Agar DOMContentLoaded already fire ho chuka hai (script body ke end mein hai) toh turant chalao
+  if (document.readyState === 'interactive' || document.readyState === 'complete') {
+    wireAllButtons();
+  }
+
+  function wireAllButtons() {
+    const selectors = [
+      '[data-telegram-btn]',
+      '.telegram-btn',
+      '#telegramBtn',
+      '#stickyTelegramBtn',
+      '#fallbackLink',
+      '[id^="telegramBtn"]',   // telegramBtn1, telegramBtn2, telegramBtn3, etc.
+    ];
+    const buttons = document.querySelectorAll(selectors.join(','));
+    buttons.forEach((el) => {
+      el.addEventListener('click', window.trackAndRedirect);
+    });
+
+    setupCountdown();
+  }
+
+  /* ----------------------------------------------------------------
+     5) COUNTDOWN (optional, auto-redirect without click)
+     Multiple possible element ids try karta hai, null-safe hai —
+     agar koi element nahi mila, silently skip ho jata hai, crash nahi.
+
+     NOTE: Auto-redirect hone par Lead event NAHI fire hota — sirf
+     redirect hota hai. Isse tracking data clean rehta hai, kyunki
+     bina click ke genuine intent confirm nahi hota. Agar auto-redirect
+     pe bhi Lead chahiye, neeche comment mein instructions hain.
+     ---------------------------------------------------------------- */
+  function setupCountdown() {
+    if (!CONFIG.ENABLE_COUNTDOWN) return;
+
+    const counter =
+      document.getElementById('countdown') ||
+      document.getElementById('countTxt') ||
+      document.getElementById('count');
+
+    let time = CONFIG.COUNTDOWN_SECONDS;
+    if (counter) counter.textContent = time;
+
+    const timer = setInterval(() => {
+      time--;
+      if (counter) counter.textContent = time;
+
+      if (time <= 0) {
+        clearInterval(timer);
+        if (fired) return; // user ne already click karke navigate kar diya hai
+
+        // Auto-redirect — bina Lead fire kiye (genuine click intent nahi hai).
+        // Agar Lead bhi fire karna hai auto-redirect pe, neeche wali line
+        // uncomment karo (fired flag ko manually set karke):
+        // fired = true; if (typeof fbq !== 'undefined') fbq('track','Lead',{content_name:'Telegram Community',button_click:false},{eventID:'Lead_auto_'+Date.now()});
+
+        window.location.href = CONFIG.TELEGRAM_LINK;
+      }
+    }, 300);
+  }
+})();
+</script>
 
 
 
